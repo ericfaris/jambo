@@ -19,6 +19,9 @@ services:
     # Block privilege escalation (setuid binaries can't gain new privs).
     security_opt:
       - no-new-privileges:true
+    # Drop every Linux capability (hardening baseline, sentinel container-baseline check).
+    cap_drop:
+      - ALL
     # Host-side binding stays on 127.0.0.1 — the Cloudflare Tunnel is the only
     # public entry point. A single Node process serves the static client, the
     # WebSocket, and the HTTP auth API on container port 3001 (see server.ts PORT).
